@@ -1,0 +1,12 @@
+# Entorno virtual de Python
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Configuración local de Visual Studio Code
+.vscode/
+
+# Variables de entorno y datos sensibles
+.env
