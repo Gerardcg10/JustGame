@@ -1,0 +1,96 @@
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea
+from PySide6.QtCore import Qt
+
+# Pantalla Base
+class PantallaBase(QWidget):
+
+    def __init__(self):
+        super().__init__()
+
+        # Layout principal
+        self.layout_principal = QVBoxLayout(self)
+        self.layout_principal.setContentsMargins(0, 0, 0, 0)
+        self.layout_principal.setSpacing(0)
+
+        # Cabecera
+        self.cabecera = QWidget()
+        self.cabecera.setObjectName("cabecera")
+        self.cabecera.setFixedHeight(100)
+        
+        self.layout_cabecera = QHBoxLayout(self.cabecera)
+        # Titulo
+        self.titulo = QPushButton("JustGame")
+        self.titulo.setObjectName("titulo")
+        self.titulo.setCursor(Qt.CursorShape.PointingHandCursor)
+        # Boton inicio sesion
+        self.boton_iniciar_sesion = QPushButton("Iniciar sesión")
+        self.boton_iniciar_sesion.setObjectName("boton_iniciar_sesion")
+        self.boton_iniciar_sesion.setCursor(Qt.CursorShape.PointingHandCursor)
+        # Boton cesta
+        self.boton_cesta = QPushButton("🛒")
+        self.boton_cesta.setObjectName("boton_cesta")
+        self.boton_cesta.setCursor(Qt.CursorShape.PointingHandCursor)
+
+        # Distribucion de los elementos de la cabecera
+        self.layout_cabecera.addWidget(self.titulo)
+        self.layout_cabecera.addStretch()
+        self.layout_cabecera.addWidget(self.boton_iniciar_sesion)
+        self.layout_cabecera.addWidget(self.boton_cesta)
+
+        self.layout_principal.addWidget(self.cabecera)
+
+        # Espacio para elementos propios de cada pantalla
+        self.elementos_cabecera = QHBoxLayout()
+        self.layout_cabecera.addLayout(self.elementos_cabecera)
+
+        # Zona Scroll
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+
+        self.scroll.setVerticalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAsNeeded
+        )
+        self.scroll.setHorizontalScrollBarPolicy(
+            Qt.ScrollBarPolicy.ScrollBarAlwaysOff
+        )
+
+        # Contenedor donde cada pantalla añadirá su contenido
+        self.contenido = QWidget()
+
+        self.layout_contenido = QVBoxLayout(self.contenido)
+        self.layout_contenido.setAlignment(Qt.AlignmentFlag.AlignTop)
+        self.layout_contenido.setContentsMargins(0, 0, 0, 0)
+        self.layout_contenido.setSpacing(50)
+
+        # Introducimos el contenido dentro de la zona Scroll
+        self.scroll.setWidget(self.contenido)
+
+        # Añadimos la zona de scroll entre la cabecera y el footer
+        self.layout_principal.addWidget(self.scroll)
+
+
+        # Footer
+        self.footer = QWidget()
+        self.footer.setObjectName("footer")
+        self.footer.setFixedHeight(100)
+
+        self.layout_footer = QVBoxLayout(self.footer)
+        self.layout_footer.setObjectName("layout_footer")
+
+        # Titulo footer
+        self.titulo_footer = QLabel("JustGame")
+        self.titulo_footer.setObjectName("titulo_footer")
+
+        self.layout_footer.addWidget(self.titulo_footer)
+
+        self.derechos = QLabel("@ 2026 Just Game - Todos los derechos reservados")
+        self.derechos.setObjectName("derechos")
+
+        self.layout_footer.addWidget(self.derechos, alignment=Qt.AlignmentFlag.AlignHCenter)
+
+        self.layout_principal.addWidget(self.footer) # El footer queda fuera de la zona de scroll
+
+
+        
+
