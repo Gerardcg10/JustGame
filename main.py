@@ -74,6 +74,32 @@ def navegar(pantalla):
     pantallas.setCurrentWidget(pantalla) # Mostramos la pantalla
 
 
+# CONECTAR BOTONES
+# Boton para navegar a catalogo completo desde home
+home.boton_catalogo.clicked.connect(
+    lambda checked=False: navegar(catalogo)
+)
+
+# Botones inicio sesion y cesta en home, catalogo y detalle
+for pantalla in [home, catalogo, detalle]:
+
+    pantalla.boton_iniciar_sesion.clicked.connect(
+        lambda checked=False: navegar(login)
+    )
+
+    pantalla.boton_cesta.clicked.connect(
+        lambda checked=False: navegar(cesta)
+    )
+
+# Boton JustGame titulo Inicio
+for pantalla in [home, catalogo, cesta, confirmacion, detalle, biblioteca, login, pago, registro]:
+
+    pantalla.titulo.clicked.connect(
+        lambda checked=False: navegar(home)
+    )
+
+
+
 # Creamos la ventana principal
 ventana = QMainWindow()
 # Introducimos la pantalla base dentro de la ventana principal
