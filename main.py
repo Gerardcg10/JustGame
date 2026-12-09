@@ -25,7 +25,7 @@ introducir_videojuegos()
 
 
 # Configuracion QSS
-fichero_estilos = open("estilos/estilo.qss", "r")
+fichero_estilos = open("estilos/estilo.qss", "r", encoding="utf-8")
 estilos = fichero_estilos.read()
 fichero_estilos.close()
 app.setStyleSheet(estilos)

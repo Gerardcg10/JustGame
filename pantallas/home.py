@@ -80,7 +80,7 @@ class PantallaHome(PantallaBase):
         super().__init__()
 
         self.layout_principal.setSpacing(30)
-        self.videojuegos_destacados = QLabel("Top videojuegos más destacados")
+        self.videojuegos_destacados = QLabel("Lo mejor de JustGame")
         self.videojuegos_destacados.setObjectName("videojuegos_destacados")
         self.videojuegos_destacados.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         self.layout_contenido.addWidget(self.videojuegos_destacados)
