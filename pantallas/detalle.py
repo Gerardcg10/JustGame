@@ -136,13 +136,13 @@ class PantallaDetalle(PantallaBase):
         )
 
     # Metodo para cambiar el precio segun la edicion seleccionada
-    def cambiar_edicion(self, indice):
+    def cambiar_edicion(self, posicion_edicion):
 
-        if indice == -1: # Comprobamos que hay una edicion seleccionada
+        if posicion_edicion == -1: # Comprobamos que hay una edicion seleccionada
             self.id_edicion = None
             return
 
-        edicion = self.ediciones[indice] # Recuperamos la edicion seleccionada
+        edicion = self.ediciones[posicion_edicion] # Recuperamos la edicion seleccionada
 
         self.id_edicion = edicion["id_edicion"]
 

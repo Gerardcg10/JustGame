@@ -79,6 +79,19 @@ def abrir_detalle(id_videojuego):
 
     navegar(detalle)
 
+# Metodo para añadir juegos a la cesta
+juegos_cesta = {} # Diccionario que guarda el ID del videojuego y de la edicion
+def añadir_a_cesta(id_videojuego, id_edicion):
+
+    if id_videojuego in juegos_cesta: # Comprobamos si hay videojuego en la cesta
+        return
+
+    juegos_cesta[id_videojuego] = id_edicion # Guardamos el videojuego con su edicion seleccionada
+
+    cesta.mostrar_cesta(juegos_cesta) # Llamamos al metodo mostrar_cesta
+
+    navegar(cesta)
+
 # CONECTAR BOTONES
 # Boton para navegar a catalogo completo desde home
 home.boton_catalogo.clicked.connect(
@@ -112,6 +125,15 @@ for pantalla in [home, catalogo]:
             lambda checked=False, t=tarjeta: abrir_detalle(t.id_videojuego)
         )
 
+# Boton para navegar de cesta a catalogo
+cesta.boton_cesta_a_catalogo.clicked.connect(
+    lambda checked=False: navegar(catalogo)
+)
+
+# Boton para añadir a la cesta el videojuego desde detalle
+detalle.boton_añadir_cesta.clicked.connect(
+    lambda checked=False: añadir_a_cesta(detalle.id_videojuego, detalle.id_edicion)
+)
 
 
 # Creamos la ventana principal
