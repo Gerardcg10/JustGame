@@ -243,4 +243,16 @@ def obtener_juegos_destacados():
 
     return juegos
 
+# FUNCION PARA OBTENER LAS EDICIONES DE UN VIDEOJUEGO
+def obtener_ediciones(id_videojuego):
+
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+
+    cursor.execute("SELECT * FROM ediciones WHERE id_videojuego = ?", (id_videojuego,))
+    ediciones = cursor.fetchall()
+
+    conexion.close()
+    return ediciones
+
     

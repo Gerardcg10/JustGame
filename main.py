@@ -1,7 +1,5 @@
 import sys
-
 from PySide6.QtWidgets import QApplication, QMainWindow, QStackedWidget
-
 from pantallas.home import PantallaHome
 from pantallas.catalogo import PantallaCatalogo
 from pantallas.detalle import PantallaDetalle
@@ -11,12 +9,10 @@ from pantallas.registro import PantallaRegistro
 from pantallas.pago import PantallaPago
 from pantallas.confirmacion import PantallaConfirmacion
 from pantallas.biblioteca import PantallaBiblioteca
-
 from database import crear_tabla, introducir_videojuegos
 
 # Inicio de la aplicación
 app = QApplication(sys.argv)
-
 
 # Creamos las tablas de la base de datos
 crear_tabla()
@@ -74,6 +70,15 @@ def navegar(pantalla):
     pantallas.setCurrentWidget(pantalla) # Mostramos la pantalla
 
 
+# Metodo para conectar la tarjeta seleccionada con la pantalla detalle
+def abrir_detalle(id_videojuego):
+    
+    catalogo.abrir_detalle = abrir_detalle #Asignamos al catalogo la funcion para abrir el detalle
+
+    detalle.mostrar_videojuego(id_videojuego)
+
+    navegar(detalle)
+
 # CONECTAR BOTONES
 # Boton para navegar a catalogo completo desde home
 home.boton_catalogo.clicked.connect(
@@ -97,6 +102,15 @@ for pantalla in [home, catalogo, cesta, confirmacion, detalle, biblioteca, login
     pantalla.titulo.clicked.connect(
         lambda checked=False: navegar(home)
     )
+
+# Boton para navegar a detalle, desde home o catalogo
+for pantalla in [home, catalogo]:
+
+    for tarjeta in pantalla.tarjetas:
+
+        tarjeta.boton_detalle_tarjeta.clicked.connect(
+            lambda checked=False, t=tarjeta: abrir_detalle(t.id_videojuego)
+        )
 
 
 
