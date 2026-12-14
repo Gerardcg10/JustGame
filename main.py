@@ -135,6 +135,24 @@ detalle.boton_añadir_cesta.clicked.connect(
     lambda checked=False: añadir_a_cesta(detalle.id_videojuego, detalle.id_edicion)
 )
 
+# Boton para navegar de cesta a compra
+cesta.boton_tramitar_compra.clicked.connect(
+    lambda checked=False: navegar(pago)
+)
+
+# Boton para ir al formulario de registro desde login
+login.link_crear_cuenta.clicked.connect(
+    lambda checked=False: navegar(registro)
+)
+
+# Boton para redirigir a login cuando te registrar
+registro.abrir_login = lambda: navegar(login)
+
+# Boton para volver de registro a login
+registro.boton_registro_a_login.clicked.connect(
+    lambda checked=False: navegar(login)
+)
+
 
 # Creamos la ventana principal
 ventana = QMainWindow()

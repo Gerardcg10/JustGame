@@ -1,4 +1,6 @@
 import sqlite3
+from datetime import datetime
+from werkzeug.security import generate_password_hash, check_password_hash
 
 
 def conectar_db(): # Funcion para crear la base de datos
@@ -254,5 +256,75 @@ def obtener_ediciones(id_videojuego):
 
     conexion.close()
     return ediciones
+
+# FUNCION PARA REGISTRAR USUARIO
+def registrar_usuario(nombre, apellidos, correo_electronico, contraseña):
+
+    contraseña_hash = generate_password_hash(contraseña)
+    fecha_registro = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        INSERT INTO usuarios (nombre, apellidos, correo_electronico, contraseña, fecha_registro) VALUES (?, ?, ?, ?, ?)
+    """, (nombre, apellidos, correo_electronico, contraseña_hash, fecha_registro))
+
+    conexion.commit()
+    conexion.close()
+
+# FUNCION PARA INICIAR SESION
+def obtener_usuario(correo_electronico):
+
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+
+    cursor.execute("SELECT * FROM usuarios WHERE correo_electronico = ?", (correo_electronico,)) # Buscamos el videojuego por su correo electronico
+    usuario = cursor.fetchone() # Recuperamos solo una fila del resultado
+
+    conexion.close()
+
+    return usuario
+
+
+# FUNCION PARA VERIFICAR CREDENCIALES
+def verificar_credenciales(correo_electronico, contraseña):
+
+    # Buscamos al usuario en la base de datos utilizando su correo
+    usuario = obtener_usuario(correo_electronico)
+
+    # Comprobamos si hemos encontrado al usuario
+    # Si usuario es diferente de None, significa que existe
+    if usuario is not None:
+
+        # Comprobamos si la contraseña introducida coincide con la contraseña guardada
+        if check_password_hash(usuario["contraseña"], contraseña):
+
+            # Si la contraseña es correcta, devolvemos todos los datos del usuario
+            return usuario
+
+        else:
+
+            # Si la contraseña es incorrecta, devolvemos None
+            return None
+
+    else:
+
+        # Si el usuario no existe, también devolvemos None
+        return None
+
+
+
+
+    
+    
+
+    
+
+
+
+
+    
+
 
     
