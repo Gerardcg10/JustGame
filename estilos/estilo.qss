@@ -1,14 +1,12 @@
 /* FONDO */
-
 QWidget {
     background-color: #1E1E1E;
     color:white;
 }
 
+
+
 /* HOME */
-
-
-
 QWidget#cabecera {
     background-color:  rgba(10, 10, 16, 0.65);
 }
@@ -123,7 +121,6 @@ QLabel#derechos {
 
 
 /* CATÁLOGO */
-
 QWidget#buscador {
     background-color: transparent;
 }
@@ -183,4 +180,454 @@ QLabel#valoracion_tarjeta {
     background-color: transparent;
     color: rgb(225, 127, 255);
     border: none;
+}
+
+
+
+/* DETALLE */
+QWidget#tarjeta_detalle {
+    background-color: rgb(25, 25, 40);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 16px;
+}
+
+QLabel#portada_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#nombre_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+    color: rgb(245, 240, 255);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+QLabel#genero_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+    color: rgb(190, 160, 220);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+QLabel#valoracion_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+    color: rgb(255, 205, 90);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QLabel#descripcion_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+    color: rgb(195, 195, 210);
+    font-size: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+QComboBox#elegir_edicion {
+    background-color: #252536;
+    color: #F5F0FF;
+    border: 1px solid #4B375F;
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 16px;
+}
+
+QComboBox#elegir_edicion:hover {
+    border: 1px solid #E17FFF;
+}
+
+QComboBox#elegir_edicion::drop-down {
+    border: none;
+    width: 30px;
+}
+
+QComboBox#elegir_edicion QAbstractItemView {
+    background-color: #252536;
+    color: #F5F0FF;
+    border: 1px solid #4B375F;
+    selection-background-color: #914BC8;
+    selection-color: white;
+    outline: none;
+}
+
+QLabel#precio_tarjeta_detalle {
+    background-color: transparent;
+    border: none;
+    color: rgb(235, 180, 255);
+    font-size: 26px;
+    font-weight: bold;
+}
+
+QPushButton#boton_anadir_cesta {
+    background-color: rgb(145, 75, 200);
+    color: rgb(255, 255, 255);
+    border: 1px solid rgb(175, 105, 225);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 18px;
+}
+
+QPushButton#boton_anadir_cesta:hover {
+    background-color: rgb(175, 95, 230);
+    border: 1px solid rgb(210, 145, 255);
+}
+
+QPushButton#boton_anadir_cesta:pressed {
+    background-color: rgb(105, 45, 155);
+    border: 1px solid rgb(145, 75, 200);
+}
+
+QPushButton#boton_anadir_cesta:disabled {
+    background-color: rgb(65, 60, 75);
+    color: rgb(145, 140, 155);
+    border: 1px solid rgb(85, 80, 95);
+}
+
+QWidget#contenedor_cesta {
+    background-color: #191928;
+    border: 1px solid #4B375F;
+    border-radius: 15px;
+}
+
+QWidget#cantidad_cesta {
+    background-color: #252536;
+    border: 1px solid #4B375F;
+    border-radius: 10px;
+}
+
+QWidget#controles {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#portada_cesta {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+}
+
+QWidget#contenedor_cesta QLabel#nombre_juego {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#precio_juego_cesta {
+    color: #E17FFF;
+    font-size: 17px;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#total_cesta {
+    color: #E17FFF;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: #252536;
+    border: 1px solid #4B375F;
+    border-radius: 10px;
+    padding-right: 20px;
+}
+
+QComboBox#elegir_edicion_cesta {
+    background-color: #191928;
+    color: white;
+    border: 1px solid #4B375F;
+    border-radius: 8px;
+    padding-left: 12px;
+    font-size: 14px;
+}
+
+QComboBox#elegir_edicion_cesta:hover {
+    border: 1px solid #E17FFF;
+}
+
+QComboBox#elegir_edicion_cesta::drop-down {
+    border: none;
+    width: 25px;
+}
+
+QComboBox#elegir_edicion_cesta {
+    background-color: #252536;
+    color: white;
+    border: 1px solid #4B375F;
+    selection-background-color: #914BC8;
+    selection-color: white;
+}
+
+QPushButton#boton_eliminar_cesta {
+    background-color: #352538;
+    color: #FF7777;
+    border: 1px solid #69404B;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+QPushButton#boton_eliminar_cesta:hover {
+    background-color: #A83246;
+    color: white;
+}
+
+QPushButton#boton_eliminar_cesta:pressed {
+    background-color: #782536;
+}
+
+QPushButton#boton_tramitar_compra {
+    background-color: #914BC8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+QPushButton#boton_tramitar_compra:hover {
+    background-color: #A65DDB;
+}
+
+QPushButton#boton_tramitar_compra:pressed {
+    background-color: #7537A8;
+}
+
+QPushButton#boton_cesta_a_catalogo {
+    background-color: #252536;
+    color: #E17FFF;
+    border: 1px solid #4B375F;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#boton_cesta_a_catalogo:hover {
+    background-color: #4B375F;
+    color: white;
+}
+
+QPushButton#boton_cesta_a_catalogo:pressed {
+    background-color: #191928;
+}
+
+
+
+
+/*LOGIN*/
+QWidget#contenedor_formulario_login {
+    background-color: rgb(25, 25, 40);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 16px;
+}
+
+QPushButton#boton_login_a_cesta {
+    background-color: rgb(40, 30, 55);
+    color: rgb(225, 127, 255);
+    border: 1px solid rgb(95, 65, 120);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#boton_login_a_cesta:hover {
+    background-color: rgb(65, 40, 85);
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QPushButton#boton_login_a_cesta:pressed {
+    background-color: rgb(30, 20, 45);
+}
+
+QLabel#titulo_contenedor_formulario_login {
+    background-color: transparent;
+    color: rgb(245, 240, 255);
+    font-size: 28px;
+    font-weight: bold;
+    border: none;
+    padding-bottom: 15px;
+}
+
+QLineEdit#correo_electronico_formulario,
+QLineEdit#contrasena_formulario {
+    background-color: rgb(37, 37, 54);
+    color: rgb(245, 240, 255);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    padding-right: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#correo_electronico_formulario:hover,
+QLineEdit#contrasena_formulario:hover {
+    border: 1px solid rgb(145, 75, 200);
+}
+
+QLineEdit#correo_electronico_formulario:focus,
+QLineEdit#contrasena_formulario:focus {
+    border: 1px solid rgb(225, 127, 255);
+    background-color: rgb(45, 35, 60);
+}
+
+QPushButton#boton_login {
+    background-color: rgb(145, 75, 200);
+    color: white;
+    border: 1px solid rgb(175, 105, 225);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#boton_login:hover {
+    background-color: rgb(175, 95, 230);
+    border: 1px solid rgb(210, 145, 255);
+}
+
+QPushButton#boton_login:pressed {
+    background-color: rgb(105, 45, 155);
+}
+
+QLabel#crear_cuenta_login {
+    background-color: transparent;
+    color: rgb(195, 195, 210);
+    border: none;
+    font-size: 13px;
+}
+
+QPushButton#link_crear_cuenta {
+    background-color: transparent;
+    color: rgb(225, 127, 255);
+    border: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton#link_crear_cuenta:hover {
+    color: rgb(245, 190, 255);
+    text-decoration: underline;
+}
+
+QPushButton#link_crear_cuenta:pressed {
+    color: rgb(145, 75, 200);
+}
+
+
+
+
+/* REGISTRO */
+
+QWidget#contenedor_formulario_registro {
+    background-color: rgb(25, 25, 40);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 16px;
+}
+
+QPushButton#boton_registro_a_login {
+    background-color: rgb(40, 30, 55);
+    color: rgb(225, 127, 255);
+    border: 1px solid rgb(95, 65, 120);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#boton_registro_a_login:hover {
+    background-color: rgb(65, 40, 85);
+}
+
+QLabel#titulo_contenedor_formulario_registro {
+    background-color: transparent;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border: none;
+    padding-bottom: 15px;
+}
+
+QLineEdit#nombre_formulario_registro {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#nombre_formulario_registro:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#apellidos_formulario_registro {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#apellidos_formulario_registro:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#correo_electronico_formulario_registro {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#correo_electronico_formulario_registro:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#contrasena_formulario_registro {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#contrasena_formulario_registro:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QPushButton#boton_registro {
+    background-color: rgb(145, 75, 200);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#boton_registro:hover {
+    background-color: rgb(175, 95, 230);
+}
+
+QMenu#menu_cuenta {
+    background-color: rgb(25, 25, 40);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px;
+    min-width: 180px;
 }

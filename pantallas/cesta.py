@@ -148,7 +148,7 @@ class PantallaCesta(PantallaBase):
             portada.setFixedSize(80, 110)
             portada.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-            pixmap = QPixmap(f"estilos/images/{imagen}")
+            pixmap = QPixmap(f"estilos/imagenes/{imagen}")
 
             portada.setPixmap(pixmap.scaled(portada.size(), Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
             
