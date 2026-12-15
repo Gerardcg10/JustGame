@@ -79,6 +79,53 @@ def abrir_detalle(id_videojuego):
 
     navegar(detalle)
 
+# Variable para guardar el usuario que ha iniciado sesion
+usuario_actual = None
+# Metodo para guardar el usuario que ha iniciado sesion
+def guardar_sesion(usuario):
+
+    global usuario_actual 
+
+    usuario_actual = {  # Guardamos los datos del usuario en un diccionario
+        "id_usuario": usuario["id_usuario"],
+        "nombre": usuario["nombre"],
+        "correo_electronico": usuario["correo_electronico"]
+    }
+
+    for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, registro, biblioteca]:
+
+        pantalla.actualizar_cabecera(usuario_actual)
+
+    navegar(home)
+
+for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, registro, biblioteca]: # Recorremos todas las pantallas y aplicamos la navegacion del desplegable a biblioteca
+    pantalla.accion_biblioteca.triggered.connect(
+        lambda checked=False: navegar(biblioteca)
+        )
+
+# Metodo para cerrar sesion
+def cerrar_sesion():
+
+    global usuario_actual
+
+    usuario_actual = None # Eliminamos la sesion del usuario
+
+    juegos_cesta.clear() # Vaciamos el diccionario de la cesta
+    
+    cesta.mostrar_cesta(juegos_cesta) # Actualizamos visualmente la cesta
+
+    for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, registro, biblioteca]:
+
+        pantalla.actualizar_cabecera(usuario_actual)
+
+    navegar(home)
+
+for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, registro, biblioteca]:
+    
+    pantalla.accion_cerrar_sesion.triggered.connect(
+        cerrar_sesion
+    )
+
 # Metodo para añadir juegos a la cesta
 juegos_cesta = {} # Diccionario que guarda el ID del videojuego y de la edicion
 def añadir_a_cesta(id_videojuego, id_edicion):
@@ -152,6 +199,9 @@ registro.abrir_login = lambda: navegar(login)
 registro.boton_registro_a_login.clicked.connect(
     lambda checked=False: navegar(login)
 )
+
+# Conectamos el inicio de sesion correcto con la gestion de la sesion
+login.login_correcto = guardar_sesion
 
 
 # Creamos la ventana principal

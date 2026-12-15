@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea
+from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea, QMenu
 from PySide6.QtCore import Qt
 
 # Pantalla Base
@@ -26,6 +26,12 @@ class PantallaBase(QWidget):
         self.boton_iniciar_sesion = QPushButton("Iniciar sesión")
         self.boton_iniciar_sesion.setObjectName("boton_iniciar_sesion")
         self.boton_iniciar_sesion.setCursor(Qt.CursorShape.PointingHandCursor)
+        # Menu desplegable cuadno esta iniciada la sesion
+        self.menu_cuenta = QMenu(self)
+        self.menu_cuenta.setObjectName("menu_cuenta")
+        self.accion_biblioteca = self.menu_cuenta.addAction("Mi biblioteca")
+        self.accion_cerrar_sesion = self.menu_cuenta.addAction("Cerrar sesión")
+        
         # Boton cesta
         self.boton_cesta = QPushButton("🛒")
         self.boton_cesta.setObjectName("boton_cesta")
@@ -92,5 +98,13 @@ class PantallaBase(QWidget):
         self.layout_principal.addWidget(self.footer) # El footer queda fuera de la zona de scroll
 
 
-        
+    # Metodo para actualizar cabecera segun el estado de la sesion
+    def actualizar_cabecera(self, usuario):
+
+        if usuario is None:
+            self.boton_iniciar_sesion.setText("Iniciar sesión")
+            self.boton_iniciar_sesion.setMenu(None)
+        else:
+            self.boton_iniciar_sesion.setText("Mi cuenta")
+            self.boton_iniciar_sesion.setMenu(self.menu_cuenta)
 
