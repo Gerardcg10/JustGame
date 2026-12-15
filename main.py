@@ -56,7 +56,11 @@ pantallas.setCurrentIndex(0)
 # Navegar entre pantallas #
 historial_pantallas = [home]
 posicion = {"valor": 0}
+usuario_actual = None # Variable para guardar el usuario que ha iniciado sesion
 def navegar(pantalla):
+
+    if usuario_actual is None and pantalla in [cesta, pago, confirmacion, biblioteca]: # Si el usuario no esta conectado se restringen estas paginas y se redirige a login
+       pantalla = login
 
     if pantallas.currentWidget() == pantalla: # Si estamos en la pantalla, no hace nada
         return
@@ -79,8 +83,6 @@ def abrir_detalle(id_videojuego):
 
     navegar(detalle)
 
-# Variable para guardar el usuario que ha iniciado sesion
-usuario_actual = None
 # Metodo para guardar el usuario que ha iniciado sesion
 def guardar_sesion(usuario):
 
@@ -93,6 +95,7 @@ def guardar_sesion(usuario):
     }
 
     for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, registro, biblioteca]:
+
 
         pantalla.actualizar_cabecera(usuario_actual)
 
@@ -129,6 +132,11 @@ for pantalla in [home, catalogo, cesta, detalle, pago, confirmacion, login, regi
 # Metodo para añadir juegos a la cesta
 juegos_cesta = {} # Diccionario que guarda el ID del videojuego y de la edicion
 def añadir_a_cesta(id_videojuego, id_edicion):
+
+    if usuario_actual is None: # Si no hay usuario conectado, redirigir a login
+        navegar(login)
+        return
+
 
     if id_videojuego in juegos_cesta: # Comprobamos si hay videojuego en la cesta
         return
