@@ -10,6 +10,8 @@ class PantallaCesta(PantallaBase):
     def __init__(self):
         super().__init__()
 
+        self.total = 0 # Importe total de la cesta
+
         # Boton para volver al catalogo
         self.boton_cesta_a_catalogo = QPushButton("← Volver al catálogo")
         self.boton_cesta_a_catalogo.setObjectName("boton_cesta_a_catalogo")
@@ -72,7 +74,7 @@ class PantallaCesta(PantallaBase):
     # Metodo para mostrar la cesta, recibe el diccionario con los juegos y sus ediciones
     def mostrar_cesta(self, juegos_cesta):
 
-        total = 0 # Variable para guardar el total
+        self.total = 0 # Importe total de la cesta
 
         # Limpiamos los videojuegos que se muestran en la cesta
         while self.layout_cantidad_cesta.count():
@@ -176,10 +178,10 @@ class PantallaCesta(PantallaBase):
             self.layout_cantidad_cesta.addWidget(controles, fila, 3, Qt.AlignmentFlag.AlignCenter)
 
             # Sumamos el precio de la edicion seleccionada al total
-            total = total + precio
+            self.total = self.total + precio
 
         # Actualizamos el importe total de la cesta
-        self.total_cesta.setText(f"Total: {total:.2f} €")
+        self.total_cesta.setText(f"Total: {self.total:.2f} €")
 
     # Metodo para cambiar la edicion de un videojuego
     def cambiar_edicion(self, id_videojuego, id_edicion, juegos_cesta):

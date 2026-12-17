@@ -313,6 +313,24 @@ def verificar_credenciales(correo_electronico, contraseña):
         # Si el usuario no existe, también devolvemos None
         return None
 
+# FUNCION PARA AÑADIR PEDIDO A LA TABLA PEDIDOS
+def crear_pedido(id_usuario, total):
+
+    fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        INSERT INTO pedidos (id_usuario, fecha_pedido, total) VALUES (?, ?, ?)
+    """, (id_usuario, fecha, total))
+
+    id_pedido = cursor.lastrowid
+
+    conexion.commit()
+    conexion.close()
+
+    return total
+
 
 
 

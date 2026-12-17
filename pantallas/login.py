@@ -20,13 +20,13 @@ class PantallaLogin(PantallaBase):
         self.login_correcto = None # metodo para iniciar sesion
 
         # Boton para volver a la cesta
-        self.boton_login_a_cesta = QPushButton("← Volver al catálogo")
-        self.boton_login_a_cesta.setObjectName("boton_login_a_cesta")
-        self.boton_login_a_cesta.setFixedSize(190, 40)
-        self.boton_login_a_cesta.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.boton_login_a_catalogo = QPushButton("← Volver al catálogo")
+        self.boton_login_a_catalogo.setObjectName("boton_login_a_cesta")
+        self.boton_login_a_catalogo.setFixedSize(190, 40)
+        self.boton_login_a_catalogo.setCursor(Qt.CursorShape.PointingHandCursor)
 
         self.layout_contenido.addWidget(
-            self.boton_login_a_cesta,
+            self.boton_login_a_catalogo,
             alignment=Qt.AlignmentFlag.AlignLeft
         )
 

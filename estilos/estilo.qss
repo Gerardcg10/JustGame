@@ -621,6 +621,9 @@ QPushButton#boton_registro:hover {
     background-color: rgb(175, 95, 230);
 }
 
+
+
+
 QMenu#menu_cuenta {
     background-color: rgb(25, 25, 40);
     color: white;
@@ -630,4 +633,115 @@ QMenu#menu_cuenta {
     font-weight: bold;
     padding: 10px;
     min-width: 180px;
+}
+
+
+
+
+/* REGISTRO */
+
+QWidget#contenedor_formulario_pago {
+    background-color: rgb(25, 25, 40);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 16px;
+}
+
+QPushButton#boton_pago_a_cesta {
+    background-color: rgb(40, 30, 55);
+    color: rgb(225, 127, 255);
+    border: 1px solid rgb(95, 65, 120);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+QPushButton#boton_pago_a_cesta:hover {
+    background-color: rgb(65, 40, 85);
+}
+
+QLabel#titulo_contenedor_formulario_pago {
+    background-color: transparent;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border: none;
+    padding-bottom: 15px;
+}
+
+QLineEdit#titular_tarjeta_formulario_pago {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#titular_tarjeta_formulario_pago:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#numero_tarjeta_formulario_pago {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#numero_tarjeta_formulario_pago:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#fecha_tarjeta_formulario_pago {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#fecha_tarjeta_formulario_pago:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QLineEdit#cvv_formulario_pago {
+    background-color: rgb(37, 37, 54);
+    color: white;
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 8px;
+    padding-left: 14px;
+    font-size: 14px;
+    placeholder-text-color: rgb(169, 154, 185);
+}
+
+QLineEdit#cvv_formulario_pago:focus {
+    border: 1px solid rgb(225, 127, 255);
+}
+
+QPushButton#boton_confirmacion_pago {
+    background-color: rgb(145, 75, 200);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#boton_confirmacion_pago:hover {
+    background-color: rgb(175, 95, 230);
+}
+
+QLabel#total_formulario_pago {
+    color: #E17FFF;
+    font-size: 24px;
+    font-weight: bold;
+    background-color: transparent;
+    border: none;
+    padding-right: 20px;
 }

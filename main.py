@@ -1,5 +1,5 @@
 import sys
-from PySide6.QtWidgets import QApplication, QMainWindow, QStackedWidget
+from PySide6.QtWidgets import QApplication, QMainWindow, QStackedWidget, QMessageBox
 from pantallas.home import PantallaHome
 from pantallas.catalogo import PantallaCatalogo
 from pantallas.detalle import PantallaDetalle
@@ -76,6 +76,7 @@ def navegar(pantalla):
 
 # Metodo para conectar la tarjeta seleccionada con la pantalla detalle
 def abrir_detalle(id_videojuego):
+
     
     catalogo.abrir_detalle = abrir_detalle #Asignamos al catalogo la funcion para abrir el detalle
 
@@ -147,6 +148,17 @@ def añadir_a_cesta(id_videojuego, id_edicion):
 
     navegar(cesta)
 
+# Metodo para tramitar compra
+def tramitar_compra():
+
+    if not juegos_cesta: # Comprobamos si la cesta esta vacia
+        QMessageBox.warning(cesta, "Error", "La cesta está vacia")
+        return
+
+    pago.actualizar_total(cesta.total) # Actualizamos el importe de la pantalla pago
+
+    navegar(pago) # Navegamos a pantalla pago
+
 # CONECTAR BOTONES
 # Boton para navegar a catalogo completo desde home
 home.boton_catalogo.clicked.connect(
@@ -192,7 +204,7 @@ detalle.boton_añadir_cesta.clicked.connect(
 
 # Boton para navegar de cesta a compra
 cesta.boton_tramitar_compra.clicked.connect(
-    lambda checked=False: navegar(pago)
+    tramitar_compra # Hace referencia a la funcion, que ya navega a pago
 )
 
 # Boton para ir al formulario de registro desde login
@@ -208,6 +220,15 @@ registro.boton_registro_a_login.clicked.connect(
     lambda checked=False: navegar(login)
 )
 
+# Boton para volver de login a catalogo
+login.boton_login_a_catalogo.clicked.connect(
+    lambda checked=False: navegar(catalogo)
+)
+
+# Boton para volver de pago a cesta
+pago.boton_pago_a_cesta.clicked.connect(
+    lambda checked=False: navegar(cesta)
+)
 # Conectamos el inicio de sesion correcto con la gestion de la sesion
 login.login_correcto = guardar_sesion
 
