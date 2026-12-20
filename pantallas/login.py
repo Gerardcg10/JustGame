@@ -1,11 +1,4 @@
-from pantallas.base import PantallaBase
 
-class PantallaLogin(PantallaBase):
-
-    def __init__(self):
-        super().__init__()
-
-        
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QWidget, QPushButton, QLineEdit, QVBoxLayout, QMessageBox
 from pantallas.base import PantallaBase

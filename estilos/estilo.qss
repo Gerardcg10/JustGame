@@ -638,7 +638,7 @@ QMenu#menu_cuenta {
 
 
 
-/* REGISTRO */
+/* PAGO */
 
 QWidget#contenedor_formulario_pago {
     background-color: rgb(25, 25, 40);
@@ -744,4 +744,65 @@ QLabel#total_formulario_pago {
     background-color: transparent;
     border: none;
     padding-right: 20px;
+}
+
+
+
+
+
+/* CONFIRMACION DE COMPRA */
+
+QWidget#contenedor_confirmacion {
+    background-color: rgb(25, 25, 40);
+    border: 1px solid rgb(75, 55, 95);
+    border-radius: 16px;
+}
+
+QLabel#icono_confirmacion {
+    background-color: transparent;
+    color: rgb(74, 222, 128);
+    font-size: 85px;
+    font-weight: bold;
+    border: none;
+}
+
+QLabel#texto_confirmacion {
+    background-color: transparent;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    border: none;
+}
+
+QLabel#texto_confirmacion1 {
+    background-color: transparent;
+    color: rgb(169, 154, 185);
+    font-size: 17px;
+    border: none;
+}
+
+QPushButton#boton_confirmacion_a_catalogo {
+    background-color: rgb(40, 30, 55);
+    color: rgb(225, 127, 255);
+    border: 1px solid rgb(95, 65, 120);
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#boton_confirmacion_a_catalogo:hover {
+    background-color: rgb(65, 40, 85);
+}
+
+QPushButton#boton_confirmacion_a_biblioteca {
+    background-color: rgb(145, 75, 200);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+QPushButton#boton_confirmacion_a_biblioteca:hover {
+    background-color: rgb(175, 95, 230);
 }

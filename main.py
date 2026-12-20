@@ -252,6 +252,21 @@ pago.boton_pago_a_cesta.clicked.connect(
     lambda checked=False: navegar(cesta)
 )
 
+# Boton para volver a catalogo desde confirmacion
+confirmacion.boton_confirmacion_a_catalogo.clicked.connect(
+    lambda checked=False: navegar(catalogo)
+)
+
+# Boton para ir a biblioteca desde confirmacion
+confirmacion.boton_confirmacion_a_biblioteca.clicked.connect(
+    lambda checked=False: navegar(biblioteca)
+)
+
+# Boton para ir a cesta desde confirmacion
+confirmacion.boton_cesta.clicked.connect(
+    lambda checked=False: navegar(cesta)
+)
+
 # Boton para navegar de pago a pantalla de confirmacion
 pago.boton_confirmacion_pago.clicked.connect(finalizar_compra)
 
