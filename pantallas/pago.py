@@ -105,9 +105,9 @@ class PantallaPago(PantallaBase):
         self.boton_confirmacion_pago.setObjectName("boton_confirmacion_pago")
         self.boton_confirmacion_pago.setFixedHeight(45)
         self.boton_confirmacion_pago.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.boton_confirmacion_pago.clicked.connect(
-            self.procesar_pago # Conectamos el boton al metodo procesar pago
-        )
+        #self.boton_confirmacion_pago.clicked.connect(
+            #self.procesar_pago # Conectamos el boton al metodo procesar pago
+        #)
         
         self.layout_contenedor_formulario_pago.addWidget(self.boton_confirmacion_pago)
         
@@ -125,19 +125,19 @@ class PantallaPago(PantallaBase):
 
         if not nombre_titular or not numero_tarjeta or not fecha_caducidad or not cvv: # Validar si hay campos vacios
             QMessageBox.warning(self, "Error", "Debes rellenar todos los campos")
-            return
+            return False
         
         if len(numero_tarjeta) != 16 or not numero_tarjeta.isdigit(): # Validar si num tarjeta son digitos y son 16 exactos
             QMessageBox.warning(self, "Error", "Número de tarjeta no valido")
-            return
+            return False
 
         if len(cvv) != 3 or not cvv.isdigit(): # Validar si son 3 digitos exactos
             QMessageBox.warning(self, "Error", "CVV no válido")
-            return
+            return False
 
         if len(fecha_caducidad) != 5 or fecha_caducidad[2] != "/": # Validar si son exactamente 5 caracteres y "/" en la tercera posicion
             QMessageBox.warning(self, "Error", "Fecha no válida")
-            return
+            return False
 
 
         partes = fecha_caducidad.split("/") # Separamos el mes y el año para poder comprobar que es numerico
@@ -146,15 +146,14 @@ class PantallaPago(PantallaBase):
 
         if not mes.isdigit() or not anio.isdigit(): # Validar si el mes y el año son digitos
             QMessageBox.warning(self, "Error", "Fecha no válida")
-            return
+            return False
 
         mes = int(mes)
         anio = int(anio)
 
         if mes < 1 or mes > 12: # Validar que el mes sea de 1-12
             QMessageBox.warning(self, "Error", "Mes no válido")
-            return
-
+            return False
 
         fecha_actual = datetime.now() # Obtenemos la fecha actual
 
@@ -163,7 +162,9 @@ class PantallaPago(PantallaBase):
 
         if anio < anio_actual or (anio == anio_actual and mes < mes_actual): # Validar si la tarjeta esta caducada
             QMessageBox.warning(self, "Error", "La tarjeta está caducada")
-            return
+            return False
+
+        return True
 
     def actualizar_total(self, total): # Metodo para actualizar total
 

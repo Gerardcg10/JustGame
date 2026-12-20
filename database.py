@@ -314,22 +314,44 @@ def verificar_credenciales(correo_electronico, contraseña):
         return None
 
 # FUNCION PARA AÑADIR PEDIDO A LA TABLA PEDIDOS
-def crear_pedido(id_usuario, total):
-
+def crear_pedido(id_usuario, total, juegos_cesta):
+    # Obtenemos fecha y hora de compra
     fecha = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
     conexion = conectar_db()
     cursor = conexion.cursor()
 
+    # Registramos el pedido con el usuario, la fecha y el importe total
     cursor.execute("""
         INSERT INTO pedidos (id_usuario, fecha_pedido, total) VALUES (?, ?, ?)
     """, (id_usuario, fecha, total))
 
-    id_pedido = cursor.lastrowid
+    id_pedido = cursor.lastrowid # Recuperamos el identificador del pedido
+
+    # Recorremos los videojuegos de la cesta
+    for id_videojuego in juegos_cesta:
+    
+        # Recuperamos la edicion seleccionada y las ediciones disponibles
+        id_edicion = juegos_cesta[id_videojuego]
+        ediciones = obtener_ediciones(id_videojuego)
+
+        # Recorremos las ediciones disponibles
+        for edicion in ediciones:
+
+            if id_edicion == edicion["id_edicion"]: # Comprobamos si coincide con la edicion seleccionada
+                precio = edicion["precio_edicion"] # Recuperamos el precio de la edicion
+
+                # Registramos la edicion adquirida y la asociamos al pedido
+                cursor.execute("""
+                    INSERT INTO detalle_pedidos (id_edicion, id_pedido, precio_unidad) VALUES (?, ?, ?)
+                """, (id_edicion, id_pedido, precio))
+
+                break # Una vez encontrada la edicion seleccionada no hay que recorrer mas
 
     conexion.commit()
     conexion.close()
 
-    return total
+    return id_pedido
 
 
 

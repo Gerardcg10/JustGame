@@ -9,7 +9,7 @@ from pantallas.registro import PantallaRegistro
 from pantallas.pago import PantallaPago
 from pantallas.confirmacion import PantallaConfirmacion
 from pantallas.biblioteca import PantallaBiblioteca
-from database import crear_tabla, introducir_videojuegos
+from database import crear_tabla, introducir_videojuegos, crear_pedido
 
 # Inicio de la aplicación
 app = QApplication(sys.argv)
@@ -159,6 +159,28 @@ def tramitar_compra():
 
     navegar(pago) # Navegamos a pantalla pago
 
+# Funcion para finalizar la compra
+def finalizar_compra():
+
+    # Comprobamos que los datos del formulario son correctos
+    if pago.procesar_pago():
+
+        # Recuperamos el id del usuario
+        id_usuario = usuario_actual["id_usuario"]
+
+        # Registramos el pedido en la base de datos
+        id_pedido = crear_pedido(id_usuario, cesta.total, juegos_cesta)
+
+        # Vaciamos el diccionario de la cesta
+        juegos_cesta.clear()
+
+        # Actualizamos la pantalla de la cesta
+        cesta.mostrar_cesta(juegos_cesta)
+
+        # Navegamos a la pantalla de confirmacion
+        navegar(confirmacion)
+
+
 # CONECTAR BOTONES
 # Boton para navegar a catalogo completo desde home
 home.boton_catalogo.clicked.connect(
@@ -229,6 +251,10 @@ login.boton_login_a_catalogo.clicked.connect(
 pago.boton_pago_a_cesta.clicked.connect(
     lambda checked=False: navegar(cesta)
 )
+
+# Boton para navegar de pago a pantalla de confirmacion
+pago.boton_confirmacion_pago.clicked.connect(finalizar_compra)
+
 # Conectamos el inicio de sesion correcto con la gestion de la sesion
 login.login_correcto = guardar_sesion
 
