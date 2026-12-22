@@ -251,6 +251,11 @@ class PantallaCatalogo(PantallaBase):
                     videojuego["valoracion"]
                 )
 
+                # Conectamos el boton de detalle de la tarjeta
+                tarjeta.boton_detalle_tarjeta.clicked.connect(
+                    lambda checked=False, t=tarjeta: self.abrir_detalle(t.id_videojuego)
+                )
+
                 # Añadimos la tarjeta al grid
                 self.layout_contenedor_videojuegos_catalogo.addWidget(
                     tarjeta, fila // 5, fila % 5
@@ -388,6 +393,11 @@ class PantallaCatalogo(PantallaBase):
                 videojuego["precio"],
                 videojuego["imagen"],
                 videojuego["valoracion"]
+            )
+
+            # Conectamos el oton de detalle de la tarjeta
+            tarjeta.boton_detalle_tarjeta.clicked.connect(
+                lambda checked=False, t=tarjeta: self.abrir_detalle(t.id_videojuego)
             )
 
             # Añadimos la tarjeta a su posición correspondiente

@@ -12,10 +12,9 @@ QWidget#cabecera {
 }
 
 QPushButton#titulo {
-    font-size: 35px;
     color: rgb(225, 127, 255);
-    font-weight: bold;
     background-color: transparent;
+    border: none;
 }
 
 QPushButton#titulo:hover {
@@ -639,7 +638,6 @@ QMenu#menu_cuenta {
 
 
 /* PAGO */
-
 QWidget#contenedor_formulario_pago {
     background-color: rgb(25, 25, 40);
     border: 1px solid rgb(75, 55, 95);
@@ -751,7 +749,6 @@ QLabel#total_formulario_pago {
 
 
 /* CONFIRMACION DE COMPRA */
-
 QWidget#contenedor_confirmacion {
     background-color: rgb(25, 25, 40);
     border: 1px solid rgb(75, 55, 95);
@@ -805,4 +802,16 @@ QPushButton#boton_confirmacion_a_biblioteca {
 
 QPushButton#boton_confirmacion_a_biblioteca:hover {
     background-color: rgb(175, 95, 230);
+}
+
+
+
+
+
+/* BIBLIOTECA  */
+QLabel#titulo_biblioteca {
+    color: rgb(225, 127, 255);
+    font-size: 28px;
+    font-weight: bold;
+    padding: 15px;
 }

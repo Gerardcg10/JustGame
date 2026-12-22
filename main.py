@@ -9,7 +9,7 @@ from pantallas.registro import PantallaRegistro
 from pantallas.pago import PantallaPago
 from pantallas.confirmacion import PantallaConfirmacion
 from pantallas.biblioteca import PantallaBiblioteca
-from database import crear_tabla, introducir_videojuegos, crear_pedido
+from database import crear_tabla, introducir_videojuegos, crear_pedido, obtener_biblioteca
 
 # Inicio de la aplicación
 app = QApplication(sys.argv)
@@ -71,18 +71,21 @@ def navegar(pantalla):
 
     posicion["valor"] += 1
 
+    if pantalla == biblioteca:
+        biblioteca.mostrar_biblioteca(usuario_actual["id_usuario"]) # Mostramos los videojuegos adquiridos por el usuario
+
     pantallas.setCurrentWidget(pantalla) # Mostramos la pantalla
 
-
+    
 # Metodo para conectar la tarjeta seleccionada con la pantalla detalle
 def abrir_detalle(id_videojuego):
 
-    
-    catalogo.abrir_detalle = abrir_detalle #Asignamos al catalogo la funcion para abrir el detalle
 
     detalle.mostrar_videojuego(id_videojuego)
 
     navegar(detalle)
+
+catalogo.abrir_detalle = abrir_detalle #Asignamos al catalogo la funcion para abrir el detalle
 
 # Metodo para guardar el usuario que ha iniciado sesion
 def guardar_sesion(usuario):
@@ -138,7 +141,14 @@ def añadir_a_cesta(id_videojuego, id_edicion):
         navegar(login)
         return
 
+    videojuegos_adquiridos = obtener_biblioteca(usuario_actual["id_usuario"]) #Recuperamos los videojuegos adquiridos por el usuario
+    
+    for videojuego in videojuegos_adquiridos: # Comprobamos si el usuario ya tiene el videojuego
 
+        if videojuego["id_videojuego"] == id_videojuego:
+            QMessageBox.warning(detalle, "Videojuego adquirido", "Ya tienes este videojuego en tu biblioteca")
+            return
+        
     if id_videojuego in juegos_cesta: # Comprobamos si hay videojuego en la cesta
         return
 
@@ -162,11 +172,33 @@ def tramitar_compra():
 # Funcion para finalizar la compra
 def finalizar_compra():
 
+    # Comprobamos que hay un usuario conectado
+    if usuario_actual is None:
+        navegar(login)
+        return
+
+    # Comprobamos que la cesta no está vacía
+    if not juegos_cesta:
+        QMessageBox.warning(pago, "Error", "La cesta está vacía")
+        return
+
     # Comprobamos que los datos del formulario son correctos
     if pago.procesar_pago():
 
         # Recuperamos el id del usuario
         id_usuario = usuario_actual["id_usuario"]
+
+        # Recuperamos los videojuegos adquiridos por el usuario
+        videojuegos_adquiridos = obtener_biblioteca(id_usuario)
+
+        # Comprobamos si alguno de los videojuegos de la cesta ya está adquirido
+        for videojuego in videojuegos_adquiridos:
+
+            if videojuego["id_videojuego"] in juegos_cesta:
+
+                QMessageBox.warning(pago, "Videojuego adquirido", "Ya tienes uno de los videojuegos de la cesta en tu biblioteca")
+
+                return
 
         # Registramos el pedido en la base de datos
         id_pedido = crear_pedido(id_usuario, cesta.total, juegos_cesta)

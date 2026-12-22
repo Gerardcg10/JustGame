@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea, QMenu
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QIcon, QPixmap
 
 # Pantalla Base
 class PantallaBase(QWidget):
@@ -19,8 +20,10 @@ class PantallaBase(QWidget):
         
         self.layout_cabecera = QHBoxLayout(self.cabecera)
         # Titulo
-        self.titulo = QPushButton("JustGame")
+        self.titulo = QPushButton()
         self.titulo.setObjectName("titulo")
+        self.titulo.setIcon(QIcon("estilos/imagenes/logo_jg.png"))
+        self.titulo.setIconSize(QSize(240, 80))
         self.titulo.setCursor(Qt.CursorShape.PointingHandCursor)
         # Boton inicio sesion
         self.boton_iniciar_sesion = QPushButton("Iniciar sesión")
@@ -85,8 +88,14 @@ class PantallaBase(QWidget):
         self.layout_footer.setObjectName("layout_footer")
 
         # Titulo footer
-        self.titulo_footer = QLabel("JustGame")
+        self.titulo_footer = QLabel()
         self.titulo_footer.setObjectName("titulo_footer")
+
+        pixmap = QPixmap("estilos/imagenes/logo_jg.png")
+        self.titulo_footer.setPixmap(pixmap.scaled(
+            240, 60, Qt.AspectRatioMode.KeepAspectRatio,
+            Qt.TransformationMode.SmoothTransformation))
+        
 
         self.layout_footer.addWidget(self.titulo_footer)
 

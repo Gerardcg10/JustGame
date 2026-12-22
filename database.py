@@ -134,16 +134,6 @@ def introducir_videojuegos():
     conexion = conectar_db()
     cursor = conexion.cursor()
 
-    # Consultamos los videojuegos
-    numero_juegos = cursor.execute("""
-        SELECT COUNT (*) FROM videojuegos
-    """).fetchone()
-
-    cantidad = numero_juegos[0] # Recuperamos el resultado dela consulta y lo guardamos en "cantidad"
-
-    if cantidad > 0: # Si hay juegos, cerramos conexion
-        conexion.close()
-        return
 
     # Si no hay juegos...
     juegos = lista_videojuegos() # Creamos variable y llamamos a la lista de videojuegos
@@ -152,6 +142,14 @@ def introducir_videojuegos():
 
         nombre, genero, valoracion, precio_estandar, precio_deluxe, imagen, descripcion = juego # Separamos datos de cada juego
 
+        videojuego_existente = cursor.execute("""
+            SELECT id_videojuego FROM videojuegos WHERE nombre = ?
+        """, (nombre,)).fetchone()
+
+        # Si existe, pasamos al sigueinte videojuego
+        if videojuego_existente:
+            continue
+        
         cursor.execute("""
             INSERT INTO videojuegos (nombre, genero, valoracion, imagen, descripcion) VALUES (?, ?, ?, ?, ?)
         """, (nombre, genero, valoracion, imagen, descripcion)) # Introducimos los juegos en la base de datos    )
@@ -352,6 +350,35 @@ def crear_pedido(id_usuario, total, juegos_cesta):
     conexion.close()
 
     return id_pedido
+
+
+# FUNCION PARA OBTENER LOS VIDEOJUEGOS DE LA BIBLIOTECA
+def obtener_biblioteca(id_usuario):
+
+    conexion = conectar_db()
+    cursor = conexion.cursor()
+
+    # Obtenemos los videojuegos adquiridos por el usuario
+    cursor.execute("""
+        SELECT videojuegos.id_videojuego,
+               videojuegos.nombre,
+               videojuegos.imagen,
+               videojuegos.genero,
+               ediciones.nombre_edicion
+        FROM pedidos
+        JOIN detalle_pedidos ON pedidos.id_pedido = detalle_pedidos.id_pedido
+        JOIN ediciones ON detalle_pedidos.id_edicion = ediciones.id_edicion
+        JOIN videojuegos ON ediciones.id_videojuego = videojuegos.id_videojuego
+        WHERE pedidos.id_usuario = ?
+    """, (id_usuario,))
+
+    # Recuperamos todos los videojuegos adquiridos
+    juegos = cursor.fetchall()
+
+    conexion.close()
+
+    # Devolvemos los videojuegos de la biblioteca
+    return juegos
 
 
 
